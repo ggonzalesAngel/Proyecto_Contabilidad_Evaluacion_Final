@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Balance de Saldos</title>
+  <link rel="stylesheet" href="css_index.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="header-content">
+        <i class="fas fa-balance-scale header-icon"></i>
+        <h1>Balance de Saldos</h1>
+        <p class="header-subtitle">Sistema de contabilidad profesional</p>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <div class="form-section">
+        <form id="formCuenta" class="account-form">
+          <div class="form-group">
+            <label for="cuenta" class="form-label">
+              <i class="fas fa-file-invoice-dollar"></i>
+              Nombre de la cuenta
+            </label>
+            <input type="text" id="cuenta" class="form-input" placeholder="Ingrese el nombre de la cuenta" required>
+          </div>
+
+          <div class="form-group">
+            <label for="tipo" class="form-label">
+              <i class="fas fa-tag"></i>
+              Tipo de cuenta
+            </label>
+            <select id="tipo" class="form-select" required>
+              <option value="">-- Selecciona el tipo --</option>
+              <option value="Activo">Activo</option>
+              <option value="Pasivo">Pasivo</option>
+              <option value="Capital">Capital</option>
+              <option value="Ingreso">Ingreso</option>
+              <option value="Gasto">Gasto</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="monto" class="form-label">
+              <i class="fas fa-money-bill-wave"></i>
+              Monto (Q)
+            </label>
+            <input type="number" id="monto" class="form-input" placeholder="0.00" step="0.01" required>
+          </div>
+
+          <button type="submit" class="submit-btn">
+            <i class="fas fa-plus-circle"></i>
+            Agregar Cuenta
+          </button>
+        </form>
+      </div>
+
+      <div class="table-section">
+        <div class="section-header">
+          <h2><i class="fas fa-table"></i> Cuentas Registradas</h2>
+          <span class="badge" id="contador">0 cuentas</span>
+        </div>
+        <div class="table-container">
+          <table id="tablaCuentas" class="accounts-table">
+            <thead>
+              <tr>
+                <th>Cuenta</th>
+                <th>Tipo</th>
+                <th>Monto (Q)</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="results-section">
+        <div class="results-card" id="resultado">
+          <div class="results-header">
+            <h2><i class="fas fa-chart-bar"></i> Resultados del Balance</h2>
+          </div>
+          <div class="results-placeholder">
+            <i class="fas fa-calculator"></i>
+            <p>Agrega cuentas para ver el balance</p>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="javas_index.js"></script>
+</body>
+</html>
